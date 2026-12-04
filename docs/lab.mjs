@@ -64,8 +64,12 @@ if (language === 'zh-Hant') {
   document.querySelector(`a[href="?region=${region}"]`).setAttribute('aria-current', 'page');
   document.getElementById('marketplace').href = `https://join-mycrew.com/${marketplaceLanguage}/?utm_source=github_pages&utm_medium=referral&utm_campaign=release_evidence_lab_${region}`;
   document.getElementById('local-guide').href = `https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/zh-${region}.md`;
-  const body = encodeURIComponent(`公開 GitHub 專案網址：\n輸入與輸出範例：\n地區：${macao ? '澳門' : '台灣'}`);
-  document.getElementById('free-listing').href += `&body=${body}`;
+  const freeListing = document.getElementById('free-listing');
+  const request = new URL(freeListing.href);
+  const body = request.searchParams.get('body').trimEnd();
+  request.searchParams.set('body', `${body}\r\n地區：${macao ? '澳門' : '台灣'}`);
+  request.search = request.search.replaceAll('+', '%20');
+  freeListing.href = request.href;
 }
 
 let reference;
