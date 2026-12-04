@@ -56,6 +56,7 @@ const english = {
 };
 const translations = new Map([['en', english], ['es', spanish], ['pt-BR', brazilianPortuguese], ['ko', korean], ['vi', vietnamese], ['zh-Hant', traditionalChinese]]);
 const messages = translations.get(language) ?? english;
+const freeListing = document.getElementById('free-listing');
 
 if (language === 'zh-Hant') {
   const macao = new URLSearchParams(location.search).get('region') === 'mo';
@@ -69,12 +70,26 @@ if (language === 'zh-Hant') {
   paidUrl.searchParams.set('lang', marketplaceLanguage);
   paidUrl.searchParams.set('utm_campaign', `release_evidence_lab_${region}`);
   paidListing.href = paidUrl.href;
-  const freeListing = document.getElementById('free-listing');
   const request = new URL(freeListing.href);
   const body = request.searchParams.get('body').trimEnd();
   request.searchParams.set('body', `${body}\r\n地區：${macao ? '澳門' : '台灣'}`);
   request.search = request.search.replaceAll('+', '%20');
   freeListing.href = request.href;
+}
+
+const copyListing = document.querySelector('[data-listing-copy]');
+if (copyListing && navigator.clipboard?.writeText) {
+  const status = copyListing.nextElementSibling;
+  copyListing.hidden = false;
+  copyListing.addEventListener('click', async () => {
+    const { searchParams } = new URL(freeListing.href);
+    try {
+      await navigator.clipboard.writeText(searchParams.get('body'));
+      status.textContent = copyListing.dataset.copied;
+    } catch {
+      status.textContent = copyListing.dataset.copyFailed;
+    }
+  });
 }
 
 let reference;
