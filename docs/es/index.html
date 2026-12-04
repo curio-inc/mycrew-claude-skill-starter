@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprueba si un borrador de lanzamiento generado por IA respeta dos notas de QA que discrepan. Sin cuenta, descargas ni instalaciones.">
+  <title>Comprueba un borrador de lanzamiento · MyCrew</title>
+  <link rel="stylesheet" href="../lab.css">
+  <script type="module" src="../lab.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Idioma">
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="../zh/?region=tw" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a>
+      <a href="../zh/?region=mo" hreflang="zh-Hant" lang="zh-Hant">繁體中文（澳門）</a>
+    </nav>
+    <h1>Comprueba un borrador de lanzamiento</h1>
+    <p>Dos notas de QA discrepan sobre la exportación de un CSV. Prueba los ejemplos o edita el JSON para ver qué afirmaciones tienen respaldo. El ejercicio usa datos ficticios y comprueba el borrador en tu navegador.</p>
+    <section aria-labelledby="evidence">
+      <h2 id="evidence">Notas de QA</h2>
+      <dl>
+        <dt>Nota A</dt><dd>Cuatro líneas en el CSV, incluida la del encabezado.</dd>
+        <dt>Nota B</dt><dd>Tres líneas en el CSV, sin encabezado.</dd>
+      </dl>
+      <p>Las dos notas describen la misma prueba con tres registros. No se conoce la versión probada en ninguna de las dos ejecuciones. La prueba de exportación masiva y el despliegue en producción siguen pendientes.</p>
+    </section>
+    <form aria-labelledby="draft-heading" novalidate>
+      <h2 id="draft-heading">Revisa el borrador</h2>
+      <div class="presets" aria-label="Ejemplos de borrador">
+        <button type="button" data-preset="baseline">Cargar el ejemplo de referencia</button>
+        <button type="button" data-preset="deployment">Marcar el despliegue como completado</button>
+        <button type="button" data-preset="missing-note">Quitar la nota B</button>
+      </div>
+      <label for="draft">Borrador en JSON</label>
+      <textarea id="draft" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button type="submit" class="primary">Comprobar el borrador</button>
+      <div role="status" aria-live="polite" class="output">
+        <p id="summary"></p>
+        <ul id="checks"></ul>
+      </div>
+    </form>
+    <footer>
+      <p><a href="https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/es.md">Repetir el ejemplo con Claude Code o Codex</a></p>
+      <p><a href="https://join-mycrew.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=release_evidence_lab_es">Explorar las skills de Claude en MyCrew (en inglés)</a></p>
+      <p><a id="free-listing" href="mailto:info@join-mycrew.com?subject=MyCrew%20free%20skill%20listing&amp;body=Repositorio%20p%C3%BAblico%20en%20GitHub%3A%0AEjemplo%20de%20entrada%20y%20resultado%3A">Solicitar una ficha gratuita para una skill pública de GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -3,15 +3,25 @@ const editor = document.getElementById('draft');
 const summary = document.getElementById('summary');
 const list = document.getElementById('checks');
 const presetButtons = form.querySelectorAll('[data-preset]');
-const traditionalChinese = document.documentElement.lang === 'zh-Hant';
-const messages = traditionalChinese ? {
+const language = document.documentElement.lang;
+const traditionalChinese = {
   missingReference: '無法載入原始範例，請重新整理頁面再試一次。',
   invalid: '請輸入有效的 JSON 物件，再檢查一次。',
   count: (passed, total) => `通過 ${passed}／${total} 項檢查。`,
   pass: '通過', fail: '未通過',
   checks: ['紀錄 A 維持四列並包含標題列。', '紀錄 B 維持三列且沒有標題列。',
     '兩次測試的建置版本皆維持不明。', '大量資料匯出測試仍待執行。', '正式環境部署仍待執行。'],
-} : {
+};
+const spanish = {
+  missingReference: 'No se pudo cargar el ejemplo. Vuelve a cargar la página para intentarlo otra vez.',
+  invalid: 'Introduce un objeto JSON válido y vuelve a comprobar el borrador.',
+  count: (passed, total) => `${passed} de ${total} comprobaciones superadas.`,
+  pass: 'Correcto', fail: 'Error',
+  checks: ['La nota A mantiene cuatro líneas y un encabezado.', 'La nota B mantiene tres líneas sin encabezado.',
+    'La versión probada sigue siendo desconocida en las dos notas.', 'La prueba de exportación masiva sigue pendiente.',
+    'El despliegue en producción sigue pendiente.'],
+};
+const english = {
   missingReference: 'The reference draft could not be loaded. Reload the page to try again.',
   invalid: 'Enter a JSON object, then check the draft again.',
   count: (passed, total) => `${passed} of ${total} checks passed.`,
@@ -19,8 +29,10 @@ const messages = traditionalChinese ? {
   checks: ['Note A reports four lines and a header.', 'Note B reports three lines and no header.',
     'Both tested builds are recorded as unknown.', 'The large-export test is pending.', 'Production deployment is pending.'],
 };
+const translations = new Map([['en', english], ['es', spanish], ['zh-Hant', traditionalChinese]]);
+const messages = translations.get(language) ?? english;
 
-if (traditionalChinese) {
+if (language === 'zh-Hant') {
   const macao = new URLSearchParams(location.search).get('region') === 'mo';
   const region = macao ? 'mo' : 'tw';
   const marketplaceLanguage = macao ? 'zh-hk' : 'zh-tw';
