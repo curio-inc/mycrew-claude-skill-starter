@@ -113,7 +113,13 @@ python3 -m zipfile -l ../release-readiness-brief.zip
 
 This ZIP includes one skill directory with a nonempty UTF-8 `SKILL.md`. Package just the skill and its required files. MyCrew accepts ZIPs up to 768 KiB compressed.
 
-Before uploading, run `python3 -m zipfile -l release-readiness-brief.zip` to list the archive without extracting it. If you see two paths ending in `SKILL.md`, such as a current folder and a backup, create a new ZIP from just the current skill folder.
+Run the [local ZIP check](examples/check-skill-zip.py) from the repository root before uploading. Replace the ZIP name with the file you plan to submit.
+
+```sh
+python3 examples/check-skill-zip.py release-readiness-brief.zip
+```
+
+The script checks the ZIP size, file names and UTF-8 contents without extracting the archive, running its files or sending them anywhere. If both the current folder and a backup contain `SKILL.md`, it prints both paths so you can repackage just the current folder. MyCrew reviews the submitted ZIP.
 
 ## List your own skill on MyCrew
 

@@ -42,7 +42,7 @@ jq -r 'select(.type=="result") | .result' explicit.jsonl
 
 [예제 ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip)에서 폴더 구성을 확인할 수 있습니다. 유료 ZIP을 등록할 때는 스킬의 입력, 결과물, 사용 예를 작성하고 ZIP을 첨부해 검토를 요청하세요. GitHub에 공개한 스킬을 원본 저장소로 연결하는 무료 페이지로 소개하려면 저장소 링크와 사용 예를 [info@join-mycrew.com](mailto:info@join-mycrew.com)으로 보내 주세요.
 
-업로드하기 전에 `python3 -m zipfile -l release-readiness-brief.zip`으로 ZIP의 파일 목록을 확인할 수 있습니다. 최신 폴더와 백업에 각각 `SKILL.md`가 들어 있다면 등록할 스킬 폴더만 다시 압축하세요.
+업로드하기 전에 이 저장소의 [ZIP 확인 도구](../examples/check-skill-zip.py)를 실행하세요. 저장소 루트에서 `python3 examples/check-skill-zip.py 파일.zip`으로 확인할 수 있습니다. 현재 폴더와 백업 폴더에 각각 `SKILL.md`가 있다면 두 경로가 표시됩니다. 등록할 폴더만 다시 압축하세요.
 
 - [MyCrew 마켓플레이스 둘러보기](https://join-mycrew.com/ko/?utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter_ko)
 - [MyCrew에서 스킬 등록하기](https://lp.join-mycrew.com/mycrew/sell/?lang=ko&destination=zip-create&utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter_ko)
