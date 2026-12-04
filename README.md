@@ -6,6 +6,8 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Nederlands: controleer de uitvoer van een CSV-opschoonskill](guides/nl.md) · [Türkçe: Claude Code becerisini test et ve paylaş](guides/tr.md) · [Česky: ověřte výstup pomocí Pythonu](guides/cs.md)
 
+[Try the release evidence exercise in your browser](https://curio-inc.github.io/mycrew-claude-skill-starter/). No download or account is needed.
+
 [Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).
 
 [Download the offline browser exercise in Arabic and French](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/download/v1.2.0/offline-skill-eval-ar-fr.zip). Open the extracted HTML and check what happens when an unverified deployment is marked complete.
