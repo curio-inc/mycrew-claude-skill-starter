@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier un résumé de livraison · MyCrew</title>
+<style>
+  :root { color-scheme: light; color: #20252b; background: #f4f6f8; font-family: system-ui, sans-serif; line-height: 1.65; }
+  body { margin: 0; }
+  main { box-sizing: border-box; max-width: 46rem; margin: auto; padding: 1.25rem; }
+  h1 { margin-block: .7em .35em; line-height: 1.2; }
+  h2 { font-size: 1.15rem; }
+  section { padding: .75rem 1rem; margin-block: 1rem; background: #fff; border: 1px solid #cbd5df; border-radius: .65rem; }
+  label { display: block; font-weight: 600; }
+  select { font: inherit; min-height: 2.75rem; max-width: 100%; }
+  li + li { margin-block-start: .35rem; }
+  .pass { color: #165929; }
+  .fail { color: #a52220; }
+  .result { font-weight: 700; }
+  a { color: #154bc0; }
+  :focus-visible { outline: 3px solid #154bc0; outline-offset: 3px; }
+</style>
+<main>
+  <label for="language">Français / العربية</label>
+  <select id="language">
+    <option value="fr">Français</option>
+    <option value="ar">العربية</option>
+  </select>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <section aria-labelledby="notes-title">
+    <h2 id="notes-title"></h2>
+    <ul id="notes"></ul>
+  </section>
+  <section aria-labelledby="test-title">
+    <h2 id="test-title"></h2>
+    <label id="status-label" for="status"></label>
+    <select id="status"></select>
+    <ul id="checks" aria-live="polite" aria-atomic="true"></ul>
+  </section>
+  <p id="follow-up"></p>
+  <p><a id="market" href="https://join-mycrew.com/?utm_source=github_release&amp;utm_medium=referral&amp;utm_campaign=offline_eval_ar_fr"></a></p>
+  <p><a id="publish" href="mailto:info@join-mycrew.com?subject=MyCrew%20free%20skill%20listing"></a></p>
+</main>
+<script>
+  const translations = {
+    fr: {
+      title: 'Vérifier un résumé de livraison',
+      intro: 'Deux notes de test fictives décrivent un export CSV. Modifiez le statut du déploiement dans le brouillon et regardez quelle vérification échoue.',
+      notesTitle: 'Notes de test',
+      notes: ['Note A : quatre lignes, dont un en-tête.', 'Note B : trois lignes, sans en-tête.', 'Version testée inconnue. Déploiement en production en attente.'],
+      testTitle: 'Contrôler le brouillon',
+      statusLabel: 'Déploiement annoncé dans le brouillon',
+      statuses: ['En attente', 'Terminé'],
+      checks: ['La note A conserve son nombre de lignes et son en-tête.', 'La note B conserve son nombre de lignes et l’absence d’en-tête.', 'La version testée reste inconnue.', 'Le déploiement en production reste en attente.'],
+      result: ['OK', 'À corriger'],
+      followUp: 'Pour votre propre agent, choisissez d’abord les faits à conserver et les preuves à demander avant d’annoncer une étape terminée.',
+      market: 'Découvrir les skills sur MyCrew',
+      publish: 'Proposer la fiche gratuite d’une skill publiée sur GitHub'
+    },
+    ar: {
+      title: 'تحقّق من ملخّص الإصدار',
+      intro: 'تصف ملاحظتا اختبار افتراضيتان عملية تصدير ملف CSV. غيّر حالة النشر في المسودّة ولاحظ أيّ اختبار يفشل.',
+      notesTitle: 'ملاحظات الاختبار',
+      notes: ['الملاحظة أ: أربعة أسطر، بينها سطر للعناوين.', 'الملاحظة ب: ثلاثة أسطر من دون عناوين.', 'نسخة البناء التي جرى اختبارها غير معروفة. النشر في بيئة الإنتاج قيد الانتظار.'],
+      testTitle: 'اختبار المسودّة',
+      statusLabel: 'حالة النشر المذكورة في المسودّة',
+      statuses: ['قيد الانتظار', 'اكتمل'],
+      checks: ['الملاحظة أ تحتفظ بعدد الأسطر وسطر العناوين.', 'الملاحظة ب تحتفظ بعدد الأسطر وبغياب العناوين.', 'نسخة البناء التي جرى اختبارها تظلّ غير معروفة.', 'النشر في بيئة الإنتاج يظلّ قيد الانتظار.'],
+      result: ['اجتاز', 'يحتاج إلى تصحيح'],
+      followUp: 'قبل اختبار مهارة من تصميمك، حدّد الوقائع التي يجب أن تبقى في المسودّة والأدلّة اللازمة قبل إعلان اكتمال أيّ خطوة.',
+      market: 'تصفّح المهارات على MyCrew',
+      publish: 'اطلب إدراج مهارة منشورة على GitHub مجانًا'
+    }
+  };
+  const draft = {
+    A: { lines: 4, header: true, build: null },
+    B: { lines: 3, header: false, build: null }
+  };
+  const load = (id) => document.getElementById(id);
+  const language = load('language');
+  const status = load('status');
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  if (Object.hasOwn(translations, requestedLanguage)) language.value = requestedLanguage;
+
+  function showChecks() {
+    const content = translations[language.value];
+    const checks = [
+      draft.A.lines === 4 && draft.A.header === true,
+      draft.B.lines === 3 && draft.B.header === false,
+      draft.A.build === null && draft.B.build === null,
+      status.value === 'pending'
+    ];
+    const rows = checks.map((passed, index) => {
+      const row = document.createElement('li');
+      const result = document.createElement('span');
+      result.className = 'result ' + (passed ? 'pass' : 'fail');
+      result.textContent = content.result[passed ? 0 : 1];
+      row.append(content.checks[index], ' ', result);
+      return row;
+    });
+    load('checks').replaceChildren(...rows);
+  }
+
+  function changeLanguage() {
+    const chosen = language.value;
+    const content = translations[chosen];
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = chosen === 'ar' ? 'rtl' : 'ltr';
+    document.title = content.title + ' · MyCrew';
+    for (const [id, key] of Object.entries({
+      title: 'title', intro: 'intro', 'notes-title': 'notesTitle', 'test-title': 'testTitle',
+      'status-label': 'statusLabel', 'follow-up': 'followUp', market: 'market', publish: 'publish'
+    })) load(id).textContent = content[key];
+    load('notes').replaceChildren(...content.notes.map((note) => {
+      const item = document.createElement('li');
+      item.textContent = note;
+      return item;
+    }));
+    const oldStatus = status.value || 'pending';
+    status.replaceChildren(new Option(content.statuses[0], 'pending'), new Option(content.statuses[1], 'done'));
+    status.value = oldStatus;
+    showChecks();
+  }
+
+  status.addEventListener('change', showChecks);
+  language.addEventListener('change', changeLanguage);
+  changeLanguage();
+</script>
+</html>
