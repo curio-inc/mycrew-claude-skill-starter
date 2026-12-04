@@ -89,4 +89,6 @@ MyCrew is a marketplace for Claude skills operated by Curio. To list a paid ZIP,
 - Guides: [English](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-en-md), [Tiếng Việt](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-vi-md), [한국어](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-ko-md), [繁體中文](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-zh-tw-md).
 - [Browse the MyCrew marketplace](https://join-mycrew.com/?utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter).
 
+To recommend someone else’s skill, sign in, open a skill with a referral fee, and select **Share this tool** to copy your link. The seller sets the rate for each skill. An eligible purchase through your link earns a share of the sale. If you publish a paid skill, you can choose whether to offer a referral fee when you submit it. [Find eligible skills](https://join-mycrew.com/?category=all&referral=1#collection) · [Read how referral fees work](https://join-mycrew.com/guides/referral-fees/)
+
 [Register to list your skill on MyCrew](https://lp.join-mycrew.com/mycrew/sell/?lang=en&destination=zip-create&utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter)
