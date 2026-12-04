@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confira no navegador se um rascunho gerado por IA respeita duas anotações de QA que divergem. Use dados fictícios, sem precisar criar conta ou instalar nada.">
+  <title>Teste um rascunho de release gerado por IA · MyCrew</title>
+  <link rel="canonical" href="https://curio-inc.github.io/mycrew-claude-skill-starter/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://curio-inc.github.io/mycrew-claude-skill-starter/">
+  <link rel="alternate" hreflang="es" href="https://curio-inc.github.io/mycrew-claude-skill-starter/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://curio-inc.github.io/mycrew-claude-skill-starter/pt-br/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://curio-inc.github.io/mycrew-claude-skill-starter/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://curio-inc.github.io/mycrew-claude-skill-starter/">
+  <link rel="stylesheet" href="../lab.css">
+  <script type="module" src="../lab.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Idioma">
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="../es/" hreflang="es" lang="es">Español</a>
+      <a href="../zh/?region=tw" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a>
+      <a href="../zh/?region=mo" hreflang="zh-Hant" lang="zh-Hant">繁體中文（澳門）</a>
+    </nav>
+    <h1>Teste um rascunho de release</h1>
+    <p>Duas anotações de QA divergem sobre a exportação de um CSV. Carregue os exemplos ou edite o JSON para ver quais afirmações têm respaldo nas anotações. O exercício usa dados fictícios e roda no seu navegador.</p>
+    <section aria-labelledby="evidence">
+      <h2 id="evidence">Anotações de QA</h2>
+      <dl>
+        <dt>Anotação A</dt><dd>Quatro linhas no CSV, incluindo o cabeçalho.</dd>
+        <dt>Anotação B</dt><dd>Três linhas no CSV, sem cabeçalho.</dd>
+      </dl>
+      <p>As duas anotações descrevem um teste com os mesmos três registros. A versão testada é desconhecida nas duas execuções. O teste com uma exportação grande e o deploy em produção continuam pendentes.</p>
+    </section>
+    <form aria-labelledby="draft-heading" novalidate>
+      <h2 id="draft-heading">Revise o rascunho</h2>
+      <div class="presets" aria-label="Exemplos de rascunho">
+        <button type="button" data-preset="baseline">Carregar o exemplo de referência</button>
+        <button type="button" data-preset="deployment">Marcar o deploy como concluído</button>
+        <button type="button" data-preset="missing-note">Remover a anotação B</button>
+      </div>
+      <label for="draft">Rascunho em JSON</label>
+      <textarea id="draft" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button type="submit" class="primary">Conferir o rascunho</button>
+      <div role="status" aria-live="polite" class="output">
+        <p id="summary"></p>
+        <ul id="checks"></ul>
+      </div>
+    </form>
+    <footer>
+      <p><a href="https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/pt-br.md">Repita o exemplo no Claude Code</a></p>
+      <p><a href="https://join-mycrew.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=release_evidence_lab_pt_br">Explore as skills do Claude no MyCrew (em inglês)</a></p>
+      <p><a id="free-listing" href="mailto:info@join-mycrew.com?subject=MyCrew%20free%20skill%20listing&amp;body=Reposit%C3%B3rio%20p%C3%BAblico%20no%20GitHub%3A%0AExemplo%20de%20entrada%20e%20sa%C3%ADda%3A">Solicite uma página gratuita para sua skill pública do GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>

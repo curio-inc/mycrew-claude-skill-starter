@@ -2,6 +2,8 @@
 
 A skill de exemplo Release Readiness Brief transforma anotações de mudanças e testes em um resumo de release. Neste exercício, você confere se a saída preserva fatos verificados, divergências e etapas pendentes.
 
+[Faça o exercício no navegador](https://curio-inc.github.io/mycrew-claude-skill-starter/pt-br/) para conferir as duas anotações de QA sem instalar nada.
+
 ## Rode os dois casos
 
 Siga as [instruções de instalação](../README.md#try-it-in-claude-code), abra o Claude Code na pasta do repositório e execute:

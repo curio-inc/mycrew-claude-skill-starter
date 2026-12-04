@@ -10,6 +10,8 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Prueba el ejercicio en español en tu navegador](https://curio-inc.github.io/mycrew-claude-skill-starter/es/), sin descargas ni registro.
 
+[Faça o exercício no navegador em português do Brasil](https://curio-inc.github.io/mycrew-claude-skill-starter/pt-br/), sem conta ou instalação.
+
 繁體中文瀏覽器練習：[台灣](https://curio-inc.github.io/mycrew-claude-skill-starter/zh/?region=tw) · [澳門](https://curio-inc.github.io/mycrew-claude-skill-starter/zh/?region=mo)。免下載、免登入，可檢查互相矛盾的 QA 紀錄並找到技能刊登方式。
 
 [Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).

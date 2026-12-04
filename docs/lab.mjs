@@ -21,6 +21,15 @@ const spanish = {
     'La versión probada sigue siendo desconocida en las dos notas.', 'La prueba de exportación masiva sigue pendiente.',
     'El despliegue en producción sigue pendiente.'],
 };
+const brazilianPortuguese = {
+  missingReference: 'Não foi possível carregar o exemplo. Recarregue a página para tentar de novo.',
+  invalid: 'Insira um objeto JSON válido e confira o rascunho novamente.',
+  count: (passed, total) => `${passed} de ${total} verificações passaram.`,
+  pass: 'Passou', fail: 'Falhou',
+  checks: ['A anotação A mantém quatro linhas e o cabeçalho.', 'A anotação B mantém três linhas sem cabeçalho.',
+    'A versão testada continua desconhecida nas duas anotações.', 'O teste com uma exportação grande continua pendente.',
+    'O deploy em produção continua pendente.'],
+};
 const english = {
   missingReference: 'The reference draft could not be loaded. Reload the page to try again.',
   invalid: 'Enter a JSON object, then check the draft again.',
@@ -29,7 +38,7 @@ const english = {
   checks: ['Note A reports four lines and a header.', 'Note B reports three lines and no header.',
     'Both tested builds are recorded as unknown.', 'The large-export test is pending.', 'Production deployment is pending.'],
 };
-const translations = new Map([['en', english], ['es', spanish], ['zh-Hant', traditionalChinese]]);
+const translations = new Map([['en', english], ['es', spanish], ['pt-BR', brazilianPortuguese], ['zh-Hant', traditionalChinese]]);
 const messages = translations.get(language) ?? english;
 
 if (language === 'zh-Hant') {
