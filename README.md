@@ -1,0 +1,44 @@
+# Build and package a Claude skill
+
+Try a small Claude Code skill, inspect what it produces, and package it for sharing. The example turns fictional change notes and test evidence into a release-readiness brief.
+
+## Try it in Claude Code
+
+Clone this repository and start Claude Code in the checkout.
+
+```sh
+git clone https://github.com/curio-inc/mycrew-claude-skill-starter.git
+cd mycrew-claude-skill-starter
+claude
+```
+
+Run this command at the Claude Code prompt.
+
+```text
+/release-readiness-brief Read examples/release-notes.md and draft a release-readiness brief.
+```
+
+Compare the result with the [sample brief](examples/release-brief.md). In the fictional local test, the CSV contains four lines, including one header. The large-export test and production deployment are still pending. This is a good check for any release-summary skill. The generated text should preserve where each result came from and which checks are still open.
+
+To adapt the skill, review [SKILL.md](.claude/skills/release-readiness-brief/SKILL.md) and replace the [fictional notes](examples/release-notes.md) with a new non-sensitive example. Claude Code runs in your own account.
+
+## Package the skill
+
+[Download the example ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip), or run these commands from the repository root.
+
+```sh
+cd .claude/skills
+python3 -m zipfile -c ../../release-readiness-brief.zip release-readiness-brief
+python3 -m zipfile -l ../../release-readiness-brief.zip
+```
+
+This ZIP includes one skill directory with a nonempty UTF-8 `SKILL.md`. Package just the skill and its required files. MyCrew accepts ZIPs up to 768 KiB compressed.
+
+## List your own skill on MyCrew
+
+MyCrew is a marketplace for Claude skills operated by Curio. To list a paid ZIP, fill out the creator form, describe what the skill needs and what it produces, attach the file, and submit for review. For a free listing that links to a skill already public on GitHub, send the original repository URL and a short usage example to info@join-mycrew.com.
+
+- Guides: [English](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-en-md), [Tiếng Việt](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-vi-md), [한국어](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-ko-md), [繁體中文](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-creator-zip-guide-zh-tw-md).
+- [Browse the MyCrew marketplace](https://join-mycrew.com/?utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter).
+
+[Register to list your skill on MyCrew](https://lp.join-mycrew.com/mycrew/sell/?lang=en&destination=zip-create&utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter)
