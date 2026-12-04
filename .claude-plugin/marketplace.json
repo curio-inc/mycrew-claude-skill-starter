@@ -1,0 +1,16 @@
+{
+  "name": "mycrew-examples",
+  "metadata": {
+    "description": "Sample Claude Code skills and reproducible exercises from MyCrew."
+  },
+  "owner": {
+    "name": "Curio Inc."
+  },
+  "plugins": [
+    {
+      "name": "mycrew-skill-starter",
+      "source": "./",
+      "description": "A sample Claude Code skill for drafting release-readiness briefs from change notes and test evidence."
+    }
+  ]
+}

@@ -26,7 +26,24 @@ Compare the result with the [sample brief](examples/release-brief.md). In the fi
 
 To adapt the skill, review [SKILL.md](skills/release-readiness-brief/SKILL.md) and replace the [fictional notes](examples/release-notes.md) with a new non-sensitive example. Claude Code runs in your own account.
 
-## Install in an existing project
+## Install the Claude Code plugin
+
+In an existing project, run these commands at the Claude Code prompt.
+
+```text
+/plugin marketplace add curio-inc/mycrew-claude-skill-starter
+/plugin install mycrew-skill-starter@mycrew-examples
+```
+
+Reload Claude Code with `/reload-plugins`, then run the namespaced skill against a local file with release notes.
+
+```text
+/mycrew-skill-starter:release-readiness-brief Read release-notes.md and draft a release-readiness brief.
+```
+
+Use the [fictional notes](examples/release-notes.md) to try it without project data. The plugin contains the same example skill as the standalone ZIP and requires no additional services.
+
+## Install just the skill in an existing project
 
 From a Git repository, the GitHub CLI can install the sample at a fixed version. This installs only the skill. The sample notes are available [in this repository](examples/release-notes.md).
 

@@ -1,0 +1,12 @@
+{
+  "name": "mycrew-skill-starter",
+  "displayName": "MyCrew Skill Starter",
+  "version": "1.0.0",
+  "description": "Draft a release-readiness brief that separates verified results from pending checks and rollout steps.",
+  "author": {
+    "name": "Curio Inc.",
+    "url": "https://www.curioinc.jp/"
+  },
+  "homepage": "https://github.com/curio-inc/mycrew-claude-skill-starter",
+  "repository": "https://github.com/curio-inc/mycrew-claude-skill-starter"
+}
