@@ -24,7 +24,7 @@ Copia o [JSON de referência](../examples/release-evidence-reference.json) para 
 MYCREW_DRAFT_PATH=./draft.json node --test examples/release-evidence.test.mjs
 ```
 
-A verificação da publicação deve falhar. Restaura `pending` e experimenta retirar o registo B. Desta vez falha a verificação que exige as duas observações. O código de saída permite usar estas verificações num pipeline de integração contínua.
+A verificação da publicação deve falhar. Restaura `pending` e experimenta retirar o registo B. Desta vez falham as verificações do registo B e da identificação das versões testadas. O código de saída permite usar estas verificações num pipeline de integração contínua.
 
 Para testar a tua própria saída, [instala a skill de exemplo no Claude Code](../README.md#try-it-in-claude-code). Pede-lhe para guardar um rascunho com a estrutura do JSON de referência a partir das [notas fictícias](../examples/release-notes-conflicting.md). Corre os testes sobre esse rascunho e lê o texto à parte. Assim podes detetar afirmações no texto que não aparecem nos campos verificados.
 
