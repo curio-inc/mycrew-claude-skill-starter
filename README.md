@@ -21,6 +21,8 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).
 
+[Prepare a three-minute agent demo with checkable evidence](guides/hackathon-demo-evidence.md).
+
 [Download the offline browser exercise in Arabic and French](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/download/v1.2.0/offline-skill-eval-ar-fr.zip). Open the extracted HTML and check what happens when an unverified deployment is marked complete.
 
 [简体中文：用 Python 验证 AI 写的发布摘要](guides/zh-cn-python-release-check.md)
