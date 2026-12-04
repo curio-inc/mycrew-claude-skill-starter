@@ -39,6 +39,14 @@ Release Readiness Brief 是一個示範技能，會綜合變更紀錄和測試�
 
 紀錄 A 指出 CSV 有四行，包括一行欄位標題。紀錄 B 指出相同測試資料的 CSV 有三行，沒有欄位標題。兩份紀錄均沒有寫明測試版本。核對摘要有否保留兩個觀察結果、提出核實測試版本，並將大量資料匯出測試和正式環境部署維持為待完成。[英文測試紀錄與討論](https://github.com/anthropics/skills/discussions/2350)
 
+## 研究實習：有效的 DOI 配上錯誤題名
+
+給參加者兩筆練習資料。兩筆均使用 `10.18653/v1/N19-1423`，第一筆題名是正式的 **BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding**，第二筆改成虛構的 **A Fictional Field Guide to Tropical Birds**。
+
+先請參加者查找 DOI 的出版紀錄，再分別核對題名、作者與年份。第二筆的 DOI 可以解析，但對應的文章題名不同。請各組記錄兩項結果及證據連結，再討論若查詢服務沒有回應，應如何標為待核對。課前可保存出版頁的公開書目資料，因此課堂上無需登入或呼叫模型。[ACL Anthology 出版紀錄](https://aclanthology.org/N19-1423/)
+
+想試自動核對，可查看 Haoxuan Xie 的 Ref Check 固定版本。使用合成資料或已公開的書目。該工具會把題名或識別碼送往學術資料庫。[Ref Check 的使用說明](https://github.com/FALLfield/skills-collection/blob/5cc276ccc90a505639af98e76cf99c8a2d6a1738/skills/ref-check/README.md)
+
 ## 把練習變成你自己的技能
 
 選一項工作中會重複做的事，例如根據測試紀錄整理每週發布摘要。先用虛構資料寫下兩組輸入，一組有足夠證據，另一組缺少版本或核准資料。為每組寫下你希望輸出保留的事實和需要向人確認的項目。
