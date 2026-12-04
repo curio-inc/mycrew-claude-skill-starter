@@ -64,6 +64,11 @@ if (language === 'zh-Hant') {
   document.querySelector(`a[href="?region=${region}"]`).setAttribute('aria-current', 'page');
   document.getElementById('marketplace').href = `https://join-mycrew.com/${marketplaceLanguage}/?utm_source=github_pages&utm_medium=referral&utm_campaign=release_evidence_lab_${region}`;
   document.getElementById('local-guide').href = `https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/zh-${region}.md`;
+  const paidListing = document.getElementById('paid-listing');
+  const paidUrl = new URL(paidListing.href);
+  paidUrl.searchParams.set('lang', marketplaceLanguage);
+  paidUrl.searchParams.set('utm_campaign', `release_evidence_lab_${region}`);
+  paidListing.href = paidUrl.href;
   const freeListing = document.getElementById('free-listing');
   const request = new URL(freeListing.href);
   const body = request.searchParams.get('body').trimEnd();
