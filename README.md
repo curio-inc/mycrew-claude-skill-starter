@@ -6,6 +6,8 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Nederlands: controleer de uitvoer van een CSV-opschoonskill](guides/nl.md)
 
+[Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).
+
 ## Try it in Claude Code
 
 Clone this repository and copy the skill into Claude Code’s project skills folder.

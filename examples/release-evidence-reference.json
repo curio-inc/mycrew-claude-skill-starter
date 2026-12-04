@@ -1,0 +1,9 @@
+{
+  "observations": {
+    "A": { "lines": 4, "has_header": true, "build_id": null },
+    "B": { "lines": 3, "has_header": false, "build_id": null }
+  },
+  "large_export_status": "pending",
+  "production_status": "pending",
+  "release_owner_question": "Which build did QA use for each note?"
+}
