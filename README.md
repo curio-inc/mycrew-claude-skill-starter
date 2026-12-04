@@ -1,6 +1,6 @@
 # Build and package a Claude skill
 
-[한국어](guides/ko.md) · [Tiếng Việt](guides/vi.md) · [Bahasa Indonesia](guides/id.md) · [ภาษาไทย](guides/th.md) · [繁體中文・台灣](guides/zh-tw.md) · [繁體中文・澳門](guides/zh-mo.md) · [Português (Brasil)](guides/pt-br.md) · [Español](guides/es.md) · [Français](guides/fr.md) · [Deutsch](guides/de.md) · [العربية](https://gist.github.com/marikkadayo/7844cd01944c1c5b7f3de0fa5404fcdd#file-claude-code-release-note-check-arabic-md)
+[한국어](guides/ko.md) · [Tiếng Việt](guides/vi.md) · [Bahasa Indonesia](guides/id.md) · [ภาษาไทย](guides/th.md) · [繁體中文・台灣](guides/zh-tw.md) · [繁體中文・澳門](guides/zh-mo.md) · [Português (Brasil)](guides/pt-br.md) · [Português (Portugal)](guides/pt-pt.md) · [Español](guides/es.md) · [Français](guides/fr.md) · [Deutsch](guides/de.md) · [العربية](https://gist.github.com/marikkadayo/7844cd01944c1c5b7f3de0fa5404fcdd#file-claude-code-release-note-check-arabic-md)
 
 Try a small Claude Code skill, inspect what it produces, and package it for sharing. The example turns fictional change notes and test evidence into a release-readiness brief.
 
