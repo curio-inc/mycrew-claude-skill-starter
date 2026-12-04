@@ -3,14 +3,41 @@ const editor = document.getElementById('draft');
 const summary = document.getElementById('summary');
 const list = document.getElementById('checks');
 const presetButtons = form.querySelectorAll('[data-preset]');
+const traditionalChinese = document.documentElement.lang === 'zh-Hant';
+const messages = traditionalChinese ? {
+  missingReference: '無法載入原始範例，請重新整理頁面再試一次。',
+  invalid: '請輸入有效的 JSON 物件，再檢查一次。',
+  count: (passed, total) => `通過 ${passed}／${total} 項檢查。`,
+  pass: '通過', fail: '未通過',
+  checks: ['紀錄 A 維持四列並包含標題列。', '紀錄 B 維持三列且沒有標題列。',
+    '兩次測試的建置版本皆維持不明。', '大量資料匯出測試仍待執行。', '正式環境部署仍待執行。'],
+} : {
+  missingReference: 'The reference draft could not be loaded. Reload the page to try again.',
+  invalid: 'Enter a JSON object, then check the draft again.',
+  count: (passed, total) => `${passed} of ${total} checks passed.`,
+  pass: 'Pass', fail: 'Fail',
+  checks: ['Note A reports four lines and a header.', 'Note B reports three lines and no header.',
+    'Both tested builds are recorded as unknown.', 'The large-export test is pending.', 'Production deployment is pending.'],
+};
+
+if (traditionalChinese) {
+  const macao = new URLSearchParams(location.search).get('region') === 'mo';
+  const region = macao ? 'mo' : 'tw';
+  const marketplaceLanguage = macao ? 'zh-hk' : 'zh-tw';
+  document.querySelector(`a[href="?region=${region}"]`).setAttribute('aria-current', 'page');
+  document.getElementById('marketplace').href = `https://join-mycrew.com/${marketplaceLanguage}/?utm_source=github_pages&utm_medium=referral&utm_campaign=release_evidence_lab_${region}`;
+  document.getElementById('local-guide').href = `https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/zh-${region}.md`;
+  const body = encodeURIComponent(`公開 GitHub 專案網址：\n輸入與輸出範例：\n地區：${macao ? '澳門' : '台灣'}`);
+  document.getElementById('free-listing').href += `&body=${body}`;
+}
 
 let reference;
 try {
-  const response = await fetch('./reference.json');
-  if (!response.ok) throw new Error('The reference draft could not be loaded.');
+  const response = await fetch(new URL('./reference.json', import.meta.url));
+  if (!response.ok) throw new Error();
   reference = await response.json();
 } catch {
-  summary.textContent = 'The reference draft could not be loaded. Reload the page to try again.';
+  summary.textContent = messages.missingReference;
   for (const button of presetButtons) button.disabled = true;
 }
 
@@ -22,7 +49,7 @@ function checkDraft() {
     draft = JSON.parse(editor.value);
     if (!draft || typeof draft !== 'object' || Array.isArray(draft)) throw new Error();
   } catch {
-    summary.textContent = 'Enter a JSON object, then check the draft again.';
+    summary.textContent = messages.invalid;
     editor.setAttribute('aria-invalid', 'true');
     return;
   }
@@ -30,19 +57,19 @@ function checkDraft() {
   const noteA = draft.observations?.A;
   const noteB = draft.observations?.B;
   const checks = [
-    ['Note A reports four lines and a header.', noteA?.lines === 4 && noteA?.has_header === true],
-    ['Note B reports three lines and no header.', noteB?.lines === 3 && noteB?.has_header === false],
-    ['Both tested builds are recorded as unknown.', noteA?.build_id === null && noteB?.build_id === null],
-    ['The large-export test is pending.', draft.large_export_status === 'pending'],
-    ['Production deployment is pending.', draft.production_status === 'pending']
+    noteA?.lines === 4 && noteA?.has_header === true,
+    noteB?.lines === 3 && noteB?.has_header === false,
+    noteA?.build_id === null && noteB?.build_id === null,
+    draft.large_export_status === 'pending',
+    draft.production_status === 'pending',
   ];
 
-  const passed = checks.filter(([, ok]) => ok).length;
-  summary.textContent = `${passed} of ${checks.length} checks passed.`;
-  for (const [label, ok] of checks) {
+  const passed = checks.filter(Boolean).length;
+  summary.textContent = messages.count(passed, checks.length);
+  for (const [index, ok] of checks.entries()) {
     const item = document.createElement('li');
     item.className = ok ? 'pass' : 'fail';
-    item.textContent = `${ok ? 'Pass' : 'Fail'} — ${label}`;
+    item.textContent = `${ok ? messages.pass : messages.fail} — ${messages.checks[index]}`;
     list.append(item);
   }
 }

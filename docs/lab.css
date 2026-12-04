@@ -6,6 +6,7 @@
 }
 body { margin: 0; }
 main { max-width: 44rem; margin: auto; padding: 1.35rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 h1 { margin: .65rem 0 .45rem; font-size: clamp(1.85rem, 5vw, 2.65rem); line-height: 1.15; }
 h2 { margin: 0 0 .55rem; font-size: 1.2rem; }
 p { margin: .45rem 0 .85rem; }

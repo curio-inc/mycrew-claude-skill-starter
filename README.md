@@ -8,6 +8,8 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Try the release evidence exercise in your browser](https://curio-inc.github.io/mycrew-claude-skill-starter/). No download or account is needed.
 
+繁體中文瀏覽器練習：[台灣](https://curio-inc.github.io/mycrew-claude-skill-starter/zh/?region=tw) · [澳門](https://curio-inc.github.io/mycrew-claude-skill-starter/zh/?region=mo)。免下載、免登入，可檢查互相矛盾的 QA 紀錄並找到技能刊登方式。
+
 [Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).
 
 [Download the offline browser exercise in Arabic and French](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/download/v1.2.0/offline-skill-eval-ar-fr.zip). Open the extracted HTML and check what happens when an unverified deployment is marked complete.

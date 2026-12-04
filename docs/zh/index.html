@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="不用下載或登入，用兩份互相矛盾的 QA 紀錄，在瀏覽器檢查 AI 撰寫的發布草稿。">
+  <title>檢查發布草稿｜MyCrew</title>
+  <link rel="stylesheet" href="../lab.css">
+  <script type="module" src="../lab.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="地區與語言">
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="?region=tw">台灣</a>
+      <a href="?region=mo">澳門</a>
+    </nav>
+    <h1>檢查發布草稿</h1>
+    <p>兩份 QA 紀錄對同一個 CSV 匯出有不同結果。載入範例或編輯 JSON，看看哪些說法有證據支持。範例使用虛構資料，草稿在瀏覽器內檢查。</p>
+    <section aria-labelledby="evidence">
+      <h2 id="evidence">QA 紀錄</h2>
+      <dl>
+        <dt>紀錄 A</dt><dd>CSV 共四列，包含一列標題。</dd>
+        <dt>紀錄 B</dt><dd>CSV 共三列，沒有標題列。</dd>
+      </dl>
+      <p>兩次測試使用相同的三筆範例資料，測試的建置版本皆不明。大量資料匯出測試和正式環境部署仍待執行。</p>
+    </section>
+    <form aria-labelledby="draft-heading" novalidate>
+      <h2 id="draft-heading">檢查草稿</h2>
+      <div class="presets" aria-label="草稿範例">
+        <button type="button" data-preset="baseline">載入原始範例</button>
+        <button type="button" data-preset="deployment">將部署標為已完成</button>
+        <button type="button" data-preset="missing-note">移除紀錄 B</button>
+      </div>
+      <label for="draft">草稿 JSON</label>
+      <textarea id="draft" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button type="submit" class="primary">檢查草稿</button>
+      <div role="status" aria-live="polite" class="output">
+        <p id="summary"></p>
+        <ul id="checks"></ul>
+      </div>
+    </form>
+    <footer>
+      <p><a id="local-guide" href="https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/zh-tw.md">查看繁體中文的 Claude Code 操作步驟</a></p>
+      <p><a id="marketplace" href="https://join-mycrew.com/zh-tw/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=release_evidence_lab_tw">瀏覽 MyCrew 的 Claude 技能市集</a></p>
+      <p><a id="free-listing" href="mailto:info@join-mycrew.com?subject=MyCrew%20free%20skill%20listing">以電郵申請免費刊登已公開的 GitHub 技能</a></p>
+    </footer>
+  </main>
+</body>
+</html>
