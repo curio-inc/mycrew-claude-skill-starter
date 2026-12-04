@@ -51,14 +51,22 @@ Look for the read of `.agents/skills/release-readiness-brief/SKILL.md` in the JS
 
 ## Install the Claude Code plugin
 
-In an existing project, run these commands at the Claude Code prompt.
+In Claude Code v2.1.292 or later, install the published plugin from your project directory.
+
+```sh
+claude plugin install mycrew-skill-starter --marketplace curio-inc/mycrew-claude-skill-starter --scope project
+```
+
+To try a fixed copy for one session, [download the plugin ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/download/v1.2.0/mycrew-skill-starter-plugin.zip), extract it, and use `claude --plugin-dir /path/to/mycrew-skill-starter`. The bundle contains one instructions-only skill, its manifest, and the fictional release notes used below.
+
+You can also add the marketplace and install from the Claude Code prompt.
 
 ```text
 /plugin marketplace add curio-inc/mycrew-claude-skill-starter
 /plugin install mycrew-skill-starter@mycrew-examples
 ```
 
-Reload Claude Code with `/reload-plugins`, then run the namespaced skill against a local file with release notes.
+Reload Claude Code with `/reload-plugins`, then run the namespaced skill against a local file with release notes. Run this example from the cloned repository or the extracted bundle to use the included file.
 
 ```text
 /mycrew-skill-starter:release-readiness-brief Read release-notes.md and draft a release-readiness brief.

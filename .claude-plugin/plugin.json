@@ -1,7 +1,7 @@
 {
   "name": "mycrew-skill-starter",
   "displayName": "MyCrew Skill Starter",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Draft a release-readiness brief that separates verified results from pending checks and rollout steps.",
   "author": {
     "name": "Curio Inc.",
