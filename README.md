@@ -4,6 +4,8 @@
 
 Try a small Claude Code skill, inspect what it produces, and package it for sharing. The example turns fictional change notes and test evidence into a release-readiness brief.
 
+[Nederlands: controleer de uitvoer van een CSV-opschoonskill](guides/nl.md)
+
 ## Try it in Claude Code
 
 Clone this repository and copy the skill into Claude Code’s project skills folder.
