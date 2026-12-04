@@ -2,9 +2,13 @@
 
 Release Readiness Brief 是一個示範技能，會綜合變更紀錄和測試資料，整理成一份發布前摘要，列出已驗證的結果及需要跟進的事項。
 
-## 試用示範技能
+## 在澳門先用瀏覽器做離線練習
 
-按照[安裝步驟](../README.md#try-it-in-claude-code)操作，在這個 GitHub 專案的目錄開啟 Claude Code，再輸入以下指令。
+[下載離線練習](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-offline-eval-hk-mo-md)，儲存網頁檔案後以瀏覽器開啟。改動一個欄位，便可觀察測試能否抓到草稿把「待部署」誤寫成「已部署」。練習使用保存好的示範結果，下載後可獨立操作。
+
+## 在 Claude 支援地區重新產生摘要
+
+以下是重跑原始示範的方法。請先查看 [Anthropic 的支援地區列表](https://www.anthropic.com/legal/supported-regions)。按照[安裝步驟](../README.md#try-it-in-claude-code)操作，在這個 GitHub 專案的目錄開啟 Claude Code，再輸入以下指令。
 
 ```text
 /release-readiness-brief Read examples/release-notes.md and draft a release-readiness brief in Traditional Chinese for Macau.
