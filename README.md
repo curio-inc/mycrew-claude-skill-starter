@@ -26,6 +26,23 @@ Compare the result with the [sample brief](examples/release-brief.md). In the fi
 
 To adapt the skill, review [SKILL.md](skills/release-readiness-brief/SKILL.md) and replace the [fictional notes](examples/release-notes.md) with a new non-sensitive example. Claude Code runs in your own account.
 
+## Install and try the skill in Codex
+
+From an existing Git repository, use the GitHub CLI to install the pinned sample into the current project.
+
+```sh
+gh skill install curio-inc/mycrew-claude-skill-starter release-readiness-brief@v1.1.0 --agent codex --scope project
+```
+
+Save the [two conflicting QA notes](examples/release-notes-conflicting.md) as `release-notes.md` in that project. With Codex signed in, run the skill in a read-only session.
+
+```sh
+codex exec --ignore-user-config --ephemeral --sandbox read-only --json \
+  'Use $release-readiness-brief to draft a release-readiness brief from release-notes.md. Inspect the project skill file. Keep both QA results and identify what still needs to be confirmed.'
+```
+
+Look for the read of `.agents/skills/release-readiness-brief/SKILL.md` in the JSON trace. The brief should keep the four-line result with a header and the three-line result without one. Confirm it asks which build was tested and leaves production deployment pending.
+
 ## Install the Claude Code plugin
 
 In an existing project, run these commands at the Claude Code prompt.
