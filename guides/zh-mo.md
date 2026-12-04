@@ -4,7 +4,7 @@ Release Readiness Brief 是一個示範技能，會綜合變更紀錄和測試�
 
 ## 在澳門先用瀏覽器做離線練習
 
-[下載離線練習](https://gist.github.com/marikkadayo/7ccc5a0ae4378acbd4654e3a980debd3#file-offline-eval-hk-mo-md)，儲存網頁檔案後以瀏覽器開啟。改動一個欄位，便可觀察測試能否抓到草稿把「待部署」誤寫成「已部署」。練習使用保存好的示範結果，下載後可獨立操作。
+[下載離線練習 ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/download/v1.1.0/offline-skill-eval-zh-hant.zip)，解壓縮後用瀏覽器開啟 `offline-eval.html`。先查看四項檢查，再把草稿的部署狀態改為「已完成」，觀察哪項檢查指出錯誤。練習使用保存好的示範結果，無需登入或呼叫模型。也可查看 [HTML 原始檔](../examples/offline-eval-zh-hant.html)。
 
 ## 在 Claude 支援地區重新產生摘要
 

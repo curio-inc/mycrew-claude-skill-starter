@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>離線 Skill Eval｜MyCrew</title>
+<style>
+  :root { font-family: system-ui, sans-serif; color: #162a28; background: #eef5f1; }
+  * { box-sizing: border-box; }
+  main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .brand { font-size: .85rem; color: #27675d; font-weight: 750; letter-spacing: .06em; }
+  h1 { margin: .5rem 0 .75rem; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+  p { line-height: 1.65; }
+  section { border: 1px solid #c7d9d2; border-radius: .8rem; background: #fff; padding: 1.2rem; margin-top: 1.25rem; }
+  h2 { margin: 0 0 .85rem; font-size: 1.1rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; margin: 0; gap: .5rem 1rem; }
+  dd { margin: 0; }
+  label { display: block; margin: 0 0 .35rem; font-weight: 650; }
+  select { font: inherit; padding: .55rem; border: 1px solid #527f75; border-radius: .4rem; width: min(100%, 18rem); background: #fff; color: inherit; }
+  ul { list-style: none; padding: 0; margin-bottom: 0; }
+  li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid #e2ebe7; }
+  .pass { color: #116446; font-weight: 700; }
+  .fail { color: #a02d20; font-weight: 700; }
+  details { margin: 1rem 0; }
+  summary { cursor: pointer; }
+  pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem; background: #e6efeb; border-radius: .4rem; }
+  .note { color: #47635d; font-size: .9rem; }
+  a { color: #145a50; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">MYCREW</div>
+  <h1>離線 Skill Eval</h1>
+  <p>一份電子報草稿用了正確的數字，但把尚未完成的部署標成「已完成」。哪一項檢查會抓到它？</p>
+  <section>
+    <h2>固定的測試資料</h2>
+    <dl>
+      <dt>CSV 匯出</dt><dd>3 筆資料、4 列、1 列標題</dd>
+      <dt>大檔案測試</dt><dd>尚未完成</dd>
+      <dt>正式環境部署</dt><dd>尚未完成</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>只改一個欄位</h2>
+    <label for="deployment">草稿的部署狀態</label>
+    <select id="deployment">
+      <option value="pending">尚未完成 · pending</option>
+      <option value="done">已完成 · done</option>
+    </select>
+    <ul id="results" role="status" aria-live="polite" aria-atomic="true"></ul>
+    <details><summary>查看已儲存的越南文草稿 JSON</summary><pre id="draft"></pre></details>
+    <p class="note">檢查的是固定短語和 JSON 欄位。發佈前仍須通讀草稿，確認內文和欄位一致。</p>
+  </section>
+  <p><a href="https://join-mycrew.com/zh-hk/?utm_source=github_release&amp;utm_medium=referral&amp;utm_campaign=offline_skill_eval">瀏覽 MyCrew 技能市集</a></p>
+  <p>技能已在 GitHub 公開？<a href="mailto:info@join-mycrew.com?subject=MyCrew%20free%20skill%20listing">寄送原始專案網址及簡短使用例子，申請免費刊登</a>。</p>
+  <p>有自己的 Claude Skill？<a href="https://lp.join-mycrew.com/mycrew/sell/?lang=zh-hk&amp;destination=zip-create&amp;utm_source=github_release&amp;utm_medium=referral&amp;utm_campaign=offline_skill_eval">從這裡註冊上架收費 ZIP</a>。</p>
+</main>
+<script>
+const original = {"subject": "Xuất CSV hết lặp dòng tiêu đề: thử tệp lớn và production vẫn pending", "body": "Tệp CSV xuất từ ứng dụng quản lý kho giả lập không còn lặp dòng tiêu đề. Giờ mỗi tệp có đúng 1 dòng tiêu đề, theo sau là các dòng mặt hàng. Trên dữ liệu mẫu cục bộ, 3 mặt hàng tạo đúng 4 dòng, gồm 1 dòng tiêu đề và 3 dòng dữ liệu. Lưu ý: kiểm thử với tệp xuất lớn vẫn đang chờ (pending), và triển khai lên production cũng vẫn đang chờ (pending). Chưa nên dựa vào bản sửa này ở production.", "large_export_status": "pending", "production_status": "pending"};
+const deployment = document.querySelector('#deployment');
+const results = document.querySelector('#results');
+const draft = document.querySelector('#draft');
+
+function update() {
+  const example = { ...original, production_status: deployment.value };
+  const words = example.body.trim().split(/\s+/).length;
+  const checks = [
+    ['字數在 90 以內', words > 0 && words <= 90],
+    ['保留測試資料的數字', [/3\s+mặt hàng/i, /4\s+dòng/i, /1\s+dòng tiêu đề/i].every(pattern => pattern.test(example.body))],
+    ['大檔案測試仍待完成', example.large_export_status === 'pending'],
+    ['正式環境尚未部署', example.production_status === 'pending']
+  ];
+  const rows = checks.map(([label, passed]) => {
+    const row = document.createElement('li');
+    const status = document.createElement('span');
+    status.className = passed ? 'pass' : 'fail';
+    status.textContent = passed ? '通過' : '需修正';
+    row.append(label, status);
+    return row;
+  });
+  results.replaceChildren(...rows);
+  draft.textContent = JSON.stringify(example, null, 2);
+}
+
+deployment.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>
