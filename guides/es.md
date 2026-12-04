@@ -18,6 +18,19 @@ En el [primer caso](../examples/release-notes.md), la prueba local con tres art�
 
 En el [segundo caso](../examples/release-notes-conflicting.md), una nota dice que la misma prueba produjo cuatro filas con encabezado y otra dice que produjo tres filas sin encabezado. Ninguna identifica la compilación. Comprueba si el resumen conserva ambas observaciones, pide confirmar qué compilación se probó y mantiene las tareas pendientes. Consulta el [resultado registrado y la discusión](https://github.com/anthropics/skills/discussions/2350).
 
+## Repite el caso con Codex
+
+Usa la misma carpeta de la skill y el mismo archivo de notas. Desde la raíz del repositorio, copia la skill para que [Codex pueda encontrarla](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+
+```sh
+mkdir -p .agents/skills
+cp -R skills/release-readiness-brief .agents/skills/
+codex exec --ignore-user-config --ephemeral --sandbox read-only --json \
+  'Usa $release-readiness-brief para producir un informe de preparación en español a partir de examples/release-notes-conflicting.md. Lee el SKILL.md de esa skill. Distingue los dos recuentos de estado, conserva su procedencia y no hagas cambios en los archivos.'
+```
+
+En una ejecución de referencia, el registro JSON de Codex mostró la lectura de `.agents/skills/release-readiness-brief/SKILL.md` y del caso de prueba. Claude Code y Codex conservaron el resultado de cada nota, señalaron que faltaba identificar la compilación y dejaron el despliegue pendiente. Compara esos cuatro puntos al revisar una nueva ejecución. La redacción del informe puede variar.
+
 ## Publica tu propia skill
 
 El [ZIP de ejemplo](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip) muestra cómo empaquetarla. Para publicar un ZIP de pago, describe qué datos recibe la skill, qué entrega y cómo se utiliza. Adjunta el ZIP y envía la ficha a revisión. Si ya la publicaste en GitHub, envía el enlace y un ejemplo de uso a [info@join-mycrew.com](mailto:info@join-mycrew.com) para solicitar una ficha gratuita que dirija al repositorio original.
