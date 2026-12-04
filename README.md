@@ -4,11 +4,13 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 ## Try it in Claude Code
 
-Clone this repository and start Claude Code in the checkout.
+Clone this repository and copy the skill into Claude Code’s project skills folder.
 
 ```sh
 git clone https://github.com/curio-inc/mycrew-claude-skill-starter.git
 cd mycrew-claude-skill-starter
+mkdir -p .claude/skills
+cp -R skills/release-readiness-brief .claude/skills/
 claude
 ```
 
@@ -20,16 +22,24 @@ Run this command at the Claude Code prompt.
 
 Compare the result with the [sample brief](examples/release-brief.md). In the fictional local test, the CSV contains four lines, including one header. The large-export test and production deployment are still pending. This is a good check for any release-summary skill. The generated text should preserve where each result came from and which checks are still open.
 
-To adapt the skill, review [SKILL.md](.claude/skills/release-readiness-brief/SKILL.md) and replace the [fictional notes](examples/release-notes.md) with a new non-sensitive example. Claude Code runs in your own account.
+To adapt the skill, review [SKILL.md](skills/release-readiness-brief/SKILL.md) and replace the [fictional notes](examples/release-notes.md) with a new non-sensitive example. Claude Code runs in your own account.
+
+## Install in an existing project
+
+From a Git repository, the GitHub CLI can install the sample at a fixed version. This installs only the skill. The sample notes are available [in this repository](examples/release-notes.md).
+
+```sh
+gh skill install curio-inc/mycrew-claude-skill-starter release-readiness-brief@v1.1.0 --agent claude-code --scope project
+```
 
 ## Package the skill
 
 [Download the example ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip), or run these commands from the repository root.
 
 ```sh
-cd .claude/skills
-python3 -m zipfile -c ../../release-readiness-brief.zip release-readiness-brief
-python3 -m zipfile -l ../../release-readiness-brief.zip
+cd skills
+python3 -m zipfile -c ../release-readiness-brief.zip release-readiness-brief
+python3 -m zipfile -l ../release-readiness-brief.zip
 ```
 
 This ZIP includes one skill directory with a nonempty UTF-8 `SKILL.md`. Package just the skill and its required files. MyCrew accepts ZIPs up to 768 KiB compressed.
