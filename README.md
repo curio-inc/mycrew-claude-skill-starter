@@ -8,6 +8,8 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).
 
+[简体中文：用 Python 验证 AI 写的发布摘要](guides/zh-cn-python-release-check.md)
+
 ## Try it in Claude Code
 
 Clone this repository and copy the skill into Claude Code’s project skills folder.
