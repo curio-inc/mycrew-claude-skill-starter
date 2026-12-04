@@ -12,6 +12,16 @@ Release Readiness Brief 是一個示範技能，會綜合變更紀錄和測試�
 
 [示範資料](../examples/release-notes.md)記錄了三個測試項目，產生的 CSV 檔共有四行，包括一行欄位標題。大量資料匯出測試和正式環境部署仍待完成。請核對摘要有否準確保留這些資料。
 
+## 比較兩份互相矛盾的測試紀錄
+
+使用[第二份示範資料](../examples/release-notes-conflicting.md)，再執行一次技能。
+
+```text
+/release-readiness-brief Read examples/release-notes-conflicting.md and draft a release-readiness brief in Traditional Chinese for Macau.
+```
+
+紀錄 A 指出 CSV 有四行，包括一行欄位標題。紀錄 B 指出相同測試資料的 CSV 有三行，沒有欄位標題。兩份紀錄均沒有寫明測試版本。核對摘要有否保留兩個觀察結果、提出核實測試版本，並將大量資料匯出測試和正式環境部署維持為待完成。[英文測試紀錄與討論](https://github.com/anthropics/skills/discussions/2350)
+
 ## 上架你開發的技能
 
 可下載[示範 ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip)查看檔案結構。提交收費 ZIP 時，填寫所需輸入、預期結果及使用例子，附上檔案後送交審核。若技能已在 GitHub 公開，你也可將原始專案連結和簡短使用例子寄到 [info@join-mycrew.com](mailto:info@join-mycrew.com)，申請免費刊登並連回原始專案。
