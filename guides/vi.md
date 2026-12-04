@@ -1,5 +1,7 @@
 # Chạy thử và đăng skill Claude Code
 
+[Làm bài tập tiếng Việt ngay trên trình duyệt](https://curio-inc.github.io/mycrew-claude-skill-starter/vi/) để đối chiếu bản nháp với hai ghi chú QA, không cần cài đặt.
+
 Release Readiness Brief là một skill mẫu giúp tóm tắt các thay đổi và kết quả kiểm thử trước khi phát hành. Bản tóm tắt ghi rõ kết quả nào đã được kiểm chứng và việc nào còn chờ xử lý.
 
 ## Chạy ví dụ

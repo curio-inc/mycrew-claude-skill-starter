@@ -30,6 +30,22 @@ const brazilianPortuguese = {
     'A versão testada continua desconhecida nas duas anotações.', 'O teste com uma exportação grande continua pendente.',
     'O deploy em produção continua pendente.'],
 };
+const korean = {
+  missingReference: "기준 예제를 불러올 수 없습니다. 페이지를 새로고침해 주세요.",
+  invalid: "올바른 JSON 객체를 입력한 뒤 다시 검증해 주세요.",
+  count: (passed, total) => `전체 ${total}개 검사 중 ${passed}개를 통과했습니다.`,
+  pass: "통과",
+  fail: "실패",
+  checks: ["기록 A에는 헤더를 포함한 4줄이 유지됩니다.", "기록 B에는 헤더가 없는 3줄이 유지됩니다.", "두 기록의 테스트 빌드 버전은 확인되지 않았습니다.", "대용량 내보내기 테스트는 아직 진행되지 않았습니다.", "운영 환경 배포는 아직 진행되지 않았습니다."],
+};
+const vietnamese = {
+  missingReference: "Không tải được bản nháp tham chiếu. Hãy tải lại trang.",
+  invalid: "Nhập một đối tượng JSON hợp lệ rồi kiểm tra lại bản nháp.",
+  count: (passed, total) => `Đạt ${passed}/${total} mục kiểm tra.`,
+  pass: "Đạt",
+  fail: "Chưa đạt",
+  checks: ["Ghi chú A giữ nguyên bốn dòng, tính cả dòng tiêu đề.", "Ghi chú B giữ nguyên ba dòng và không có dòng tiêu đề.", "Cả hai ghi chú đều chưa xác định bản dựng dùng để kiểm thử.", "Việc kiểm thử xuất dữ liệu dung lượng lớn vẫn đang chờ thực hiện.", "Việc triển khai lên môi trường thật vẫn đang chờ thực hiện."],
+};
 const english = {
   missingReference: 'The reference draft could not be loaded. Reload the page to try again.',
   invalid: 'Enter a JSON object, then check the draft again.',
@@ -38,7 +54,7 @@ const english = {
   checks: ['Note A reports four lines and a header.', 'Note B reports three lines and no header.',
     'Both tested builds are recorded as unknown.', 'The large-export test is pending.', 'Production deployment is pending.'],
 };
-const translations = new Map([['en', english], ['es', spanish], ['pt-BR', brazilianPortuguese], ['zh-Hant', traditionalChinese]]);
+const translations = new Map([['en', english], ['es', spanish], ['pt-BR', brazilianPortuguese], ['ko', korean], ['vi', vietnamese], ['zh-Hant', traditionalChinese]]);
 const messages = translations.get(language) ?? english;
 
 if (language === 'zh-Hant') {

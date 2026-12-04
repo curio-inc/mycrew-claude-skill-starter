@@ -6,6 +6,9 @@ Try a small Claude Code skill, inspect what it produces, and package it for shar
 
 [Nederlands: controleer de uitvoer van een CSV-opschoonskill](guides/nl.md) · [Türkçe: Claude Code becerisini test et ve paylaş](guides/tr.md) · [Česky: ověřte výstup pomocí Pythonu](guides/cs.md)
 
+가입이나 설치 없이 [한국어로 브라우저 실습하기](https://curio-inc.github.io/mycrew-claude-skill-starter/ko/).
+[Thử bài tập tiếng Việt trên trình duyệt](https://curio-inc.github.io/mycrew-claude-skill-starter/vi/).
+
 [Try the release evidence exercise in your browser](https://curio-inc.github.io/mycrew-claude-skill-starter/). No download or account is needed.
 
 [Prueba el ejercicio en español en tu navegador](https://curio-inc.github.io/mycrew-claude-skill-starter/es/), sin descargas ni registro.

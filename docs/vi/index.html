@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Đối chiếu bản nháp phát hành do AI viết với hai ghi chú QA có kết quả khác nhau. Dùng dữ liệu giả lập, không cần tài khoản hay cài đặt.">
+  <title>Kiểm tra bản nháp phát hành do AI viết · MyCrew</title>
+  <link rel="canonical" href="https://curio-inc.github.io/mycrew-claude-skill-starter/vi/">
+  <link rel="alternate" hreflang="en" href="https://curio-inc.github.io/mycrew-claude-skill-starter/">
+  <link rel="alternate" hreflang="es" href="https://curio-inc.github.io/mycrew-claude-skill-starter/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://curio-inc.github.io/mycrew-claude-skill-starter/pt-br/">
+  <link rel="alternate" hreflang="ko" href="https://curio-inc.github.io/mycrew-claude-skill-starter/ko/">
+  <link rel="alternate" hreflang="vi" href="https://curio-inc.github.io/mycrew-claude-skill-starter/vi/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://curio-inc.github.io/mycrew-claude-skill-starter/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://curio-inc.github.io/mycrew-claude-skill-starter/">
+  <link rel="stylesheet" href="../lab.css">
+  <script type="module" src="../lab.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Ngôn ngữ">
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="../es/" hreflang="es" lang="es">Español</a>
+      <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+      <a href="../ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="../zh/?region=tw" hreflang="zh-Hant" lang="zh-Hant">繁體中文（台灣）</a>
+      <a href="../zh/?region=mo" hreflang="zh-Hant" lang="zh-Hant">繁體中文（澳門）</a>
+    </nav>
+    <h1>Kiểm tra bản nháp phát hành do AI viết</h1>
+    <p>Hai ghi chú QA ghi nhận kết quả khác nhau cho cùng một thao tác xuất CSV. Hãy nạp ví dụ hoặc chỉnh JSON để xem những nhận định nào có căn cứ. Bài tập dùng dữ liệu giả lập và chạy ngay trong trình duyệt.</p>
+    <section aria-labelledby="evidence">
+      <h2 id="evidence">Ghi chú QA</h2>
+      <dl>
+        <dt>Ghi chú A</dt><dd>Tệp CSV có bốn dòng, tính cả dòng tiêu đề.</dd>
+        <dt>Ghi chú B</dt><dd>Tệp CSV có ba dòng và không có dòng tiêu đề.</dd>
+      </dl>
+      <p>Cả hai ghi chú dùng cùng ba bản ghi mẫu. Chưa rõ bản dựng nào được dùng trong mỗi lần kiểm thử. Việc kiểm thử xuất dữ liệu dung lượng lớn và triển khai lên môi trường thật vẫn đang chờ thực hiện.</p>
+    </section>
+    <form aria-labelledby="draft-heading" novalidate>
+      <h2 id="draft-heading">Rà soát bản nháp</h2>
+      <div class="presets" aria-label="Bản nháp mẫu">
+        <button type="button" data-preset="baseline">Nạp bản nháp tham chiếu</button>
+        <button type="button" data-preset="deployment">Đánh dấu đã triển khai</button>
+        <button type="button" data-preset="missing-note">Bỏ ghi chú B</button>
+      </div>
+      <label for="draft">Bản nháp JSON</label>
+      <textarea id="draft" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button type="submit" class="primary">Kiểm tra bản nháp</button>
+      <div role="status" aria-live="polite" class="output">
+        <p id="summary"></p>
+        <ul id="checks"></ul>
+      </div>
+    </form>
+    <footer>
+      <p><a href="https://github.com/curio-inc/mycrew-claude-skill-starter/blob/main/guides/vi.md">Chạy lại ví dụ với Claude Code</a></p>
+      <p><a href="https://join-mycrew.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=release_evidence_lab_vi">Xem các kỹ năng Claude trên MyCrew (tiếng Anh)</a></p>
+      <p><a id="free-listing" href="mailto:info@join-mycrew.com?subject=MyCrew%20free%20skill%20listing&amp;body=Kho%20m%C3%A3%20ngu%E1%BB%93n%20GitHub%20c%C3%B4ng%20khai%3A%0AV%C3%AD%20d%E1%BB%A5%20%C4%91%E1%BA%A7u%20v%C3%A0o%20v%C3%A0%20%C4%91%E1%BA%A7u%20ra%3A">Gửi yêu cầu đăng miễn phí kỹ năng đã công khai trên GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>

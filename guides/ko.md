@@ -1,5 +1,7 @@
 # Claude Code 스킬을 테스트하고 등록하기
 
+설치 없이 [한국어 브라우저 실습](https://curio-inc.github.io/mycrew-claude-skill-starter/ko/)에서 두 QA 기록에 근거해 초안을 검증해 보세요.
+
 Release Readiness Brief는 변경 사항과 테스트 기록을 바탕으로 릴리스 요약을 작성하는 예제 스킬입니다. 테스트에서 확인한 결과와 아직 확인이 필요한 항목을 각각 기록합니다.
 
 ## 예제 실행
