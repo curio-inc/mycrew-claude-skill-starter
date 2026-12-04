@@ -4,7 +4,7 @@
 
 Try a small Claude Code skill, inspect what it produces, and package it for sharing. The example turns fictional change notes and test evidence into a release-readiness brief.
 
-[Nederlands: controleer de uitvoer van een CSV-opschoonskill](guides/nl.md) · [Türkçe: Claude Code becerisini test et ve paylaş](guides/tr.md)
+[Nederlands: controleer de uitvoer van een CSV-opschoonskill](guides/nl.md) · [Türkçe: Claude Code becerisini test et ve paylaş](guides/tr.md) · [Česky: ověřte výstup pomocí Pythonu](guides/cs.md)
 
 [Test a release draft against conflicting QA evidence with Node.js](guides/node-release-check.md).
 
