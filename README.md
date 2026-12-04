@@ -34,6 +34,8 @@ From a Git repository, the GitHub CLI can install the sample at a fixed version.
 gh skill install curio-inc/mycrew-claude-skill-starter release-readiness-brief@v1.1.0 --agent claude-code --scope project
 ```
 
+For another practical test, use the [enquiry workflow exercise](guides/enquiry-review.md) to check that unresolved facts stay unresolved and a draft never becomes an approved send.
+
 ## Package the skill
 
 [Download the example ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip), or run these commands from the repository root.
