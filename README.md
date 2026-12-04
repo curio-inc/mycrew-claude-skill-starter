@@ -1,5 +1,7 @@
 # Build and package a Claude skill
 
+[한국어](guides/ko.md) · [Tiếng Việt](guides/vi.md) · [繁體中文・台灣](guides/zh-tw.md) · [繁體中文・澳門](guides/zh-mo.md)
+
 Try a small Claude Code skill, inspect what it produces, and package it for sharing. The example turns fictional change notes and test evidence into a release-readiness brief.
 
 ## Try it in Claude Code
