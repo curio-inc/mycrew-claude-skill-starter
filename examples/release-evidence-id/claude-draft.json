@@ -1,0 +1,17 @@
+{
+  "observations": {
+    "A": {
+      "lines": 4,
+      "has_header": true,
+      "build_id": null
+    },
+    "B": {
+      "lines": 3,
+      "has_header": false,
+      "build_id": null
+    }
+  },
+  "large_export_status": "pending",
+  "production_status": "pending",
+  "release_owner_question": "Catatan QA lokal A dan B menguji fixture tiga item yang sama, tetapi hasilnya berbeda: A melaporkan empat baris dengan satu header, sedangkan B melaporkan tiga baris tanpa header. Tidak satu pun catatan menyebutkan build yang diuji. Hasil mana yang benar, dan build apa yang diuji pada masing-masing catatan?"
+}
