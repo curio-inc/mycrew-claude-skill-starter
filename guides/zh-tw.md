@@ -16,5 +16,7 @@ Release Readiness Brief 是一個範例技能，會依據變更紀錄與測試�
 
 下載[範例 ZIP](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip)，即可查看資料夾結構。若要上架付費 ZIP，請填寫所需輸入、預期成果與使用案例，附上 ZIP 後送審。GitHub 上已公開的技能也可免費刊登並連回原始儲存庫，請將連結與簡短使用範例寄至 [info@join-mycrew.com](mailto:info@join-mycrew.com)。
 
+上傳前可用 `python3 -m zipfile -l release-readiness-brief.zip` 查看 ZIP 內容。若看到兩個 `SKILL.md`，例如同時放了新版與備份，請只壓縮要上架的技能資料夾。
+
 - [瀏覽 MyCrew 市集](https://join-mycrew.com/zh-tw/?utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter_zh_tw)
 - [前往 MyCrew 註冊並上架技能](https://lp.join-mycrew.com/mycrew/sell/?lang=zh-tw&destination=zip-create&utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter_zh_tw)

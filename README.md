@@ -88,6 +88,8 @@ python3 -m zipfile -l ../release-readiness-brief.zip
 
 This ZIP includes one skill directory with a nonempty UTF-8 `SKILL.md`. Package just the skill and its required files. MyCrew accepts ZIPs up to 768 KiB compressed.
 
+Before uploading, run `python3 -m zipfile -l release-readiness-brief.zip` to list the archive without extracting it. If you see two paths ending in `SKILL.md`, such as a current folder and a backup, create a new ZIP from just the current skill folder.
+
 ## List your own skill on MyCrew
 
 MyCrew is a marketplace for Claude skills operated by Curio. To list a paid ZIP, fill out the creator form, describe what the skill needs and what it produces, attach the file, and submit for review. For a free listing that links to a skill already public on GitHub, send the original repository URL and a short usage example to info@join-mycrew.com.

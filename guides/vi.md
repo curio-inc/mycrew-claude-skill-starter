@@ -32,5 +32,7 @@ Bạn có thể áp dụng phép thử này cho skill của nhóm bằng hai ghi
 
 Tải [ZIP mẫu](https://github.com/curio-inc/mycrew-claude-skill-starter/releases/latest/download/release-readiness-brief.zip) để xem cấu trúc thư mục. Khi đăng bản ZIP có phí, hãy mô tả đầu vào, kết quả đầu ra và một ví dụ sử dụng, rồi đính kèm ZIP và gửi duyệt. Nếu skill đã công khai trên GitHub và bạn muốn có trang miễn phí dẫn về kho mã gốc, hãy gửi liên kết và ví dụ sử dụng tới [info@join-mycrew.com](mailto:info@join-mycrew.com).
 
+Trước khi tải lên, dùng `python3 -m zipfile -l release-readiness-brief.zip` để xem danh sách tệp. Nếu cả thư mục mới lẫn bản sao lưu đều có `SKILL.md`, hãy nén lại chỉ thư mục của skill muốn đăng.
+
 - [Xem marketplace MyCrew (tiếng Anh)](https://join-mycrew.com/?utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter_vi)
 - [Đăng ký đăng skill trên MyCrew (tiếng Anh)](https://lp.join-mycrew.com/mycrew/sell/?lang=en&destination=zip-create&utm_source=github&utm_medium=referral&utm_campaign=claude_skill_starter_vi)
